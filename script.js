@@ -80,3 +80,16 @@ random.addEventListener("click", () => {
 
   drawCurve();
 });
+
+
+function exportImage() {
+  const link = document.createElement("a");
+  link.href = canvas.toDataURL("image/png");
+  link.download = "curve.png";
+  link.click();
+}
+
+const download = document.getElementById("downloadBtn");
+download.addEventListener('click', ()=> {
+  exportImage();
+})

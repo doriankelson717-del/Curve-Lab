@@ -18,7 +18,7 @@ body {
     background: #535353;
 }
 
-#randomizeBtn {
+#randomizeBtn, #downloadBtn {
     padding: 5px;
     color: rgb(10, 10, 10);
     font-weight: bolder;
