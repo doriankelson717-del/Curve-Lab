@@ -8,7 +8,7 @@ let a = 2;
 let b = 3;
 
 function drawCurve() {
-  ctx.clearRect(0,0,canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.beginPath();
 
   for (let t = 0; t < Math.PI * 2; t += 0.01) {
@@ -29,20 +29,20 @@ drawCurve();
 const aSlider = document.getElementById("aSlider");
 const aVal = document.getElementById("aVal");
 
-aSlider.addEventListener("input", ()=> {
+aSlider.addEventListener("input", () => {
   a = Number(aSlider.value);
   aVal.textContent = a;
   drawCurve();
-})
+});
 
 const bSlider = document.getElementById("bSlider");
 const bVal = document.getElementById("bVal");
 
-bSlider.addEventListener("input", ()=> {
+bSlider.addEventListener("input", () => {
   b = Number(bSlider.value);
   bVal.textContent = b;
   drawCurve();
-})
+});
 
 let animT = 0;
 
@@ -64,3 +64,19 @@ function animate() {
 }
 
 animate();
+
+const random = document.getElementById("randomizeBtn");
+random.addEventListener("click", () => {
+  let randomNumberA = Math.floor(Math.random() * 10) + 1;
+  let randomNumberB = Math.floor(Math.random() * 10) + 1;
+  a = Number(randomNumberA);
+  b = Number(randomNumberB);
+  
+  aVal.textContent = a;
+  bVal.textContent = b;
+
+  aSlider.value = a;
+  bSlider.value = b;
+
+  drawCurve();
+});
