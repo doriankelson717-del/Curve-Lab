@@ -43,3 +43,24 @@ bSlider.addEventListener("input", ()=> {
   bVal.textContent = b;
   drawCurve();
 })
+
+let animT = 0;
+
+function drawDot() {
+  const x = cx + r * Math.cos(a * animT);
+  const y = cy + r * Math.sin(b * animT);
+
+  ctx.beginPath();
+  ctx.arc(x, y, 8, 0, Math.PI * 2);
+  ctx.fillStyle = "red";
+  ctx.fill();
+}
+
+function animate() {
+  drawCurve();
+  drawDot();
+  animT += 0.01;
+  requestAnimationFrame(animate);
+}
+
+animate();
